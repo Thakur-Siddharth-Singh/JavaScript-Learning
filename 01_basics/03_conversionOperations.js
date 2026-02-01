@@ -16,4 +16,34 @@ let val = "22abc";
 let numVal = Number(val);
 console.log(typeof numVal);
 
-console.table([score,scores,valueNumber,val,numVal])
+
+let isLoggedIn = 1;
+
+let booleanIsLoggedIn = Boolean(isLoggedIn);
+
+
+
+
+let someNumber = 55;
+
+let stringNumber = String(someNumber);
+
+console.table([score,scores,valueNumber,val,numVal,booleanIsLoggedIn,stringNumber,typeof stringNumber]);
+
+
+
+/* --------------------------------------------------------------------------- */
+
+
+//Operations on data types
+
+let str1 = "hello";
+let str2 = " Siddharth";
+
+let str3 = str1 + str2;
+console.table([str3,  "1"+2  ,  1+"2"  ,  "1"+"2"  ,  "1"+2+2  ,  1+2+"2"  ,  "1" + (2+2)]);
+
+
+// Logic of above output => Agar string first aayega to sab string me convert ho jayega baad me addition hoga.
+//  lekin agar string baad me ayegi to pehle values par operations perform honge uske baad string me convert hoga.
+
