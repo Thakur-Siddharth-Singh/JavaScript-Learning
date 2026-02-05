@@ -59,11 +59,23 @@ console.log(typeof newArr)
 // => slice returns section of array 
 // Syntax : arrObj.slice(start,end);      : start index included while last is excluded.
 
+// SPLICE :
+// =>splice returns section of array.
+// Syntax : arrObj.splice(start,end);   :both starting and ending index is included.
+//  The spliced portion removes that portion from original array.
+
+
+
 console.log("A ",myArr)
 
 const myn1 = myArr.slice(1,3);
 console.log(myn1);
-console.log
+console.log("B ",myArr);
+
+
+const myn2 = myArr.splice(1,3);
+console.log("C ",myArr)
+console.log(myn2)
 
 
 
