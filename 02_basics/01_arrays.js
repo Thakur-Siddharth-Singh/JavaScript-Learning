@@ -55,6 +55,17 @@ console.log(typeof newArr)
 // slicee, splice
 
 
+// SLICE :
+// => slice returns section of array 
+// Syntax : arrObj.slice(start,end);      : start index included while last is excluded.
+
+console.log("A ",myArr)
+
+const myn1 = myArr.slice(1,3);
+console.log(myn1);
+console.log
+
+
 
 
 
