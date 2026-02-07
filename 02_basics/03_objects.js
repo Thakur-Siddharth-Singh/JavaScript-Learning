@@ -1,5 +1,6 @@
 // singleton  : object.create
 
+
 //  object literals
 
 const mySym = Symbol("Key1")
@@ -42,5 +43,15 @@ JsUser.greeting = function(){
     console.log("Hello JS user");
 }
 
+
+console.log("---------------------------2---------------------------")
+// console.log(JsUser)
+
+JsUser.greetingTwo = function(){
+    console.log(`Hello JS user, ${this.name}`);    // Here "." operator is used to refer to same object.
+}
+
 console.log(JsUser.greeting);
 console.log(JsUser.greeting());
+console.log(JsUser.greetingTwo); 
+console.log(JsUser.greetingTwo()); 
