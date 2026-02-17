@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me Learning JS</title>
+</head>
+<body style=" background-color: #212121; color:white">
+    
+</body>
+
+<script>
+
+    // createElement creates element as given name of. i.e. h1, h2, div, p, etc...
+    const div =  document.createElement('div')
+    console.log(div)    // output: <div> </div>
+
+    div.className = 'main'
+    div.id = Math.round(Math.random()*10+1)
+    div.setAttribute("title","generated title")
+    div.style.backgroundColor="green"
+    div.style.padding = "12px"
+    // div.innerText = "Chai Aur Code" 
+    //aisa karne se pehle to innerText ka reference ayega memory se fir uspr overright hoga content. Ye karne se 2 cycles use hoti hain. (not optimum).
+
+    const addText = document.createTextNode("Chai aur code")
+    div.appendChild(addText);
+
+    // ye sara output abhi sirf console par dikh raha hai browser par nahi kyuki abhi jo bhi div create hua hai wo abhi memory ke andar hai.
+    // browser par display karne ke liye document ke sath attach karna padega.
+
+    document.body.appendChild(div)
+
+</script>
+
+</html>
