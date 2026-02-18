@@ -1,0 +1,19 @@
+.center{
+    height: 100vh;   /* if we don't give height then item will only occupy height available for it's content */
+    display: grid;
+    align-items: center;      /* vertical center */
+    justify-content: center;    /* horizontal center */
+}
+
+#clock{
+    margin-top: 10px;
+    background-color: orange;
+    width: 120px;
+    height: 40px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
