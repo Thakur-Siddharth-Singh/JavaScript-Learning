@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #414141; color: aliceblue">
+    <h2>Amazing images</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="one" src="img1.png" alt="photoshop"></li>
+            <li><img width="200px" id="two" src="img2.png" alt=""></li>
+            <li><img width="200px" id="three" src="img3.png" alt=""></li>
+            <li><img width="200px" id="four" src="img4.png" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+    </div>
+</body>
+
+<script>
+
+    // comment start (uncomment till "comment end")
+
+    // // document.getElementById('two').onclick = function(){
+    // //     alert("Second clicked")
+    // // }
+
+    // // approach -3
+
+    // // document.getElementById('two').addEventListener('click',function(e){
+    // //     console.log(e)
+    // //     alert('Second Clicked')
+    // // },false) 
+    // //  //third parameter is false by default therefore manytimes no written.
+
+    // //types of event, timestamp at event, defaultPrevented.
+    
+
+
+    // // EVENT PROPAGATION.  : Bubbling up concept.
+
+    // document.getElementById('images').addEventListener('click', function(e){
+    //     console.log("Clicked inside ul");
+    // },false)
+
+
+    // document.getElementById('two').addEventListener('click', function(e){
+    //     console.log("Clicked on two");
+    // },false)
+    
+    
+    // // NOTE: agar third parameter ko true kare denge to "event capturing" hogi : Us case me sink down approach use hogi.
+    // // i.e, pehle Clicked inside ul print hoga fir Clicked on two print hoga.
+    
+    // document.getElementById('images').addEventListener('click', function(e){
+    //     console.log("Clicked inside ul");
+    // },true)
+
+
+    // // If we don't want to propagate event then we can use stopPropagation. (does not works accordingly with true)
+
+    // document.getElementById('four').addEventListener('click', function(e){
+    //     console.log("Clicked on four");
+    //     e.stopPropagation();
+    // },true)
+
+
+    // // If we don't want ki jab hum link par click kare to google open na ho.
+    // document.getElementById('google').addEventListener('click', (e) =>{
+    //     e.preventDefault();
+    //     e.stopPropagation();
+    //     console.log("Google click")
+    // },true)
+
+
+    // comment end
+
+
+    // If we want ki hum kisi image par click kare aur wo list se remove ho jaye.
+
+    document.querySelector('#images').addEventListener('click',function(e){
+        console.log(e.target.tagName);
+        if(e.target.tagName === 'IMG'){
+            let removeIt = e.target.parentNode;
+            removeIt.remove()
+        }
+        
+        // removeIt.parentNode.removeChild(removeIt)
+    },false)
+
+    // NOTE: agar google par click karenge to sabkuch hi remove ho jayega : reason image par click krenge aur uske parent ko remove krenge to list item remove hoga. lekin agar list item hi select karenge to uska parent "ul" hi delete ho jayega.
+    // Isliye isse bachne ke liye if condition ka use karenge.
+
+</script>
+
+</html>
