@@ -1,0 +1,138 @@
+<!-- A closure is the combination of a function bundled together (enclosed) with references 
+to its surrounding state (the lexical environment). In other words, a closure gives a 
+function access to its outer scope. In JavaScript, closures are created every time a 
+function is created, at function creation time. -->
+
+
+
+<!-- LEXICAL SCOPING -->
+
+<!--
+Lexical scoping means:
+
+A function can access variables that are defined in its outer scope (where it is written), not where it is called.
+
+In JavaScript, scope is decided at write time, not run time.
+
+🧠 Analogy: House and Rooms 🏠
+
+Imagine:
+
+The house = global scope
+
+A room inside the house = function
+
+A drawer inside the room = variable
+
+Now:
+
+A person inside a room can access:
+
+Things inside the room ✅
+
+Things in the house ✅
+
+But a person in the house cannot access things inside the room ❌
+-->
+
+
+
+
+
+
+<!-- CLOSURES -->
+
+<!-- 
+A closure happens when:
+
+A function remembers and keeps access to its outer variables even after the outer function has finished executing.
+
+🧠 Analogy: Backpack 🎒
+
+Imagine:
+
+A function goes on a trip.
+
+Before leaving, it puts some variables in its backpack.
+
+Even after leaving the house (outer function finished),
+it still has access to those variables inside the backpack.
+
+That backpack = Closure
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure</title>
+</head>
+<body style="background-color: #212121">
+
+
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+
+
+</body>
+
+<script>
+        // function init() {
+        //     var name = "Mozilla"; 
+        //     function displayName() {
+        //         console.log(name);  //name is defined outside of this function.
+        //     }
+        //     displayName();
+        // }
+        // init();
+
+
+        function makeFunc() {
+            const name = "Mozilla";
+            function displayName() {
+                console.log(name);
+            }
+            return displayName; 
+            //ab ye return karne ki wjh se function execute hone ke baad sirf displayname return nahi hoga balki uska jo bhi outer function(if hai) to wo bhi return hoga.
+            // closure ka matlab jab aap function return kar dete ho to sirf function return nahi hota balki uska pura "LEXICAL SCOPE" return hota hai.
+        }
+
+        const myFunc = makeFunc();
+        myFunc();
+
+
+</script>
+
+<script>
+    // const orange = document.getElementById('orange')
+    // orange.addEventListener('click', () => {
+    //     document.querySelector('body').style.backgroundColor = "orange";
+    // })
+
+    // document.getElementById('green').onclick = function(){
+    //     document.body.style.backgroundColor = 'green';
+    // }
+
+    // Is approach mein problem ye hai ki agar humein aise 100 button banane honge to same code baar baar likhna padega jisme time bhi waste hoga aur code bhi bada ho jayega.
+
+
+    function clickHandler(color){
+        // document.body.style.backgroundColor = `${color}`;
+
+        return function(){
+            document.body.style.backgroundColor = `${color}`;
+        }
+    }
+
+
+    // Ab ek problem aur hai. onclick return mein function leta hai. Lekin aisa krne se to function directly execute hi ho ja raha hai.
+    // Iske liye humein clickHandler ke andar function likhna padega.
+
+    document.getElementById('orange').onclick = clickHandler("orange")
+    document.getElementById('green').onclick = clickHandler("green")
+
+
+</script>
+
+</html>
