@@ -1,14 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List</title>
-</head>
-<body style="background-color:#212121; color: aliceblue; height: 100vh; width: 100vb; justify-content: center; align-items: center;" >
-    <h1>My Tasks</h1>
-    <button id="addTask" onclick="addTask()">Add Task</button>
-    <button id="removeTask">Remove Task</button>
-    <ul id="taskList"></ul>
-</body>
+<html lang="'en">
+    <head>
+        <meta charset="UTF-8"> <!-- It allows special characters like rs, emoji,etc -->
+        <title>Simple Todo</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;  /* first try Arial if it is not available use any sans-serif font */
+                background: #212121;
+                display: flex;
+                justify-content: center;  /* Align items along main axis. */
+                align-items: center; /* Align items wrt non main axis. */
+                margin-top: 80px;
+            }
+
+            .container{
+                background-color: white;
+                padding: 20px;
+                width: 300px;
+                border-radius: 10px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                /*
+                    0 → horizontal shift
+                    4px → vertical shadow
+                    10px → blur amount
+                    (red,green,blue,alpha(transparency))
+                    rgba(0,0,0,0.1) → black color 10% opacity
+                */
+            }
+
+            h2{
+                text-align: center;
+            }
+
+            .input-group{
+                display: flex;
+                /*
+                    Input + button side by side ho gaye
+                    without flex:
+                    Wo neeche-neeche stack ho jate.
+                */
+                margin-bottom: 15px;
+            }
+
+            input{
+                flex: 1;
+                padding: 8px;
+                /* Input ke andar text aur border ke beech space. */
+                border: 1px solid aliceblue;
+                border-radius: 4px 0 0 4px;
+                /* 
+                top-left = 4px
+                top-right = 0
+                bottom-right = 0
+                bottom-left = 4px
+                */
+                outline: none;
+                /* Focus karne par jo blue border aata hai wo hata diya. */
+            }
+
+            button{
+                padding: 8px 12px;
+                /* Top-bottom 8px
+                Left-right 12px */
+                border: none;
+                background: green;
+                color: white; /* text color => white  */
+                cursor:pointer;
+                /* Hover karne par mouse pointer hand ban jata hai. */
+                border-radius: 0 4px 4px 0;
+                /*
+                    top-left = 0
+                    top-right = 4px
+                    bottom-right = 4px
+                    bottom-left = 0
+                */
+
+            }
+
+            ul{
+                list-style: none;
+                padding: 0;
+            }
+
+            li{
+                padding: 8px;
+                margin-bottom: 8px; /* gap between tasks */
+                background: lightgrey;
+                border-radius: 4px;
+                display: flex;
+                /* Checkbox + text horizontal align. */
+                align-items: center;
+            }
+
+            li input{
+                margin-right: 10px;
+                /* Checkbox aur text ke beech gap. */
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Todo List</h2>
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Enter task">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </div>
+    </body>
+    <script>
+        function addTask(){
+            const input = document.getElementById('taskInput');
+            const taskText = input.value.trim();  
+            // removes any leading or trailing spaces (if present). 
+            // Returns empty string if string is empty or contains only whitespaces.
+            if(taskText === "") return;
+
+            const li = document.createElement('li');
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.addEventListener('change', () => {
+                // this → automatically refer karta hai us element ko jis par event laga hai.
+                if(checkbox.checked){
+                    setTimeout( () => {
+                        li.remove();
+                    },100);
+                }
+            });
+
+            // Arrow function me this apna khud ka nahi hota.
+            // Wo outer scope ka this le leta hai.
+
+
+            // checkbox.addEventListener("change", function () {
+            //     if (this.checked) {
+            //         li.remove();
+            //     }
+            // });   
+
+            li.appendChild(document.createTextNode(taskText));
+            // appendChild() sirf DOM Node accept karta hai, string nahi.
+            // taskText ek simple string hai, isliye use directly append nahi kar sakte.
+            // document.createTextNode(taskText) string ko Text Node me convert karta hai.
+            // Fir us Text Node ko <li> ke andar safely insert kiya jata hai.
+            // Ye method existing elements (like checkbox) ko replace nahi karta.
+                
+            li.appendChild(checkbox);
+
+            document.getElementById('taskList').appendChild(li);
+            // li ko ul ke andar add kiya.
+            // Ab visible ho gaya.
+            input.value = "";
+        }
+    </script>
 </html>

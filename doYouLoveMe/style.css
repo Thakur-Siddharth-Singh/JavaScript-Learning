@@ -1,0 +1,94 @@
+/* Make entire page center aligned */
+
+body{
+    margin: 0;
+    /* Browsers apply default margin (8px) to <body>.
+    if you don't remove it, you'll see unwanted white space around edges. */
+
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    /* 135deg ye signify krta hai ki (conside upward 12'O clock as 0deg and make
+    imaginary line of 135deg in clockwise direction and blend color along that direction. */
+
+    display: flex;
+    justify-content: center; 
+    /* Along main axix(horizontal by default) */
+
+    align-items: center;
+    /* Along cross axix(vertical by default) */
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* Main container */
+
+.container{
+    text-align: center;
+    /* Centers inline elements like text. */
+    position: relative;
+    /* it signifies if any child uses absolute positioning, then position it relative to me. */
+}
+
+h1{
+    color:white;
+    font-size: 40px;
+}
+
+
+/* General Button Styling. */
+
+button{
+    padding: 1px 25px;
+    /* 12px -> top, bottom
+    25px -> left,right */
+    font-size: 25px;
+    border:none;
+    border-radius: 25px;
+    cursor: pointer;
+
+    position: absolute;
+    /* 
+    Absolute positioning removes the element from normal layout flow.
+    Instead of sitting in document flow, it uses:
+    left, right,top,bottom to place itself.
+
+    Since, container is position: relative, the button will move relative to conatiner.
+    */
+}
+
+/* Yes button style */
+
+#yesBtn{
+    background-color: #ff4d6d;
+    color: white;
+    left: 40%;
+    top: 60%;
+    /* 
+    This places button:
+    -> 40% from left of container
+    -> 60% from top of container;
+    NOTE: % is relative to conatiner size
+    */
+}
+
+/* No button style */
+
+#noBtn{
+    background-color: #555;
+    color: white;
+    left: 55%;
+    top:60%;
+}
+
+
+
+/* Result message */
+
+#message{
+    margin-top: 120px;
+    font-size: 28px;
+    color: white;
+    font-weight: bold;
+}
