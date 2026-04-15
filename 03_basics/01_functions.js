@@ -93,3 +93,10 @@ function returnSecondValue(getArray){
 }
 
 console.log(returnSecondValue(myNewArray))
+
+
+const fun = function(val){
+    console.log(`Hello, This is function stored in the variable ${val}`);
+}
+
+fun(244);
